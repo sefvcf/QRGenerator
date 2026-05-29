@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>二维码生成器</title>
+<style>*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,sans-serif;background:#0d1117;color:#e6edf3;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:16px;padding:30px;width:100%;max-width:400px;text-align:center}
+h1{font-size:1.3em;color:#58a6ff;margin-bottom:16px}
+.qr-box{background:#fff;border-radius:12px;padding:20px;margin:16px 0;display:inline-block}
+#qrcode img,#qrcode canvas{display:block;margin:0 auto}
+input{width:100%;padding:10px 12px;background:#21262d;border:1px solid #30363d;border-radius:8px;color:#e6edf3;font-size:1em;outline:none;margin-bottom:8px}
+input:focus{border-color:#58a6ff}
+.options{display:flex;gap:10px;margin:10px 0}
+.options label{flex:1;text-align:center;color:#8b949e;font-size:0.85em}
+.options select{padding:6px;background:#21262d;border:1px solid #30363d;border-radius:6px;color:#e6edf3;margin-top:4px;width:100%}
+button{padding:10px 20px;background:#238636;border:none;border-radius:8px;color:#fff;cursor:pointer;font-size:1em;width:100%}
+button:hover{background:#2ea043}
+.hint{color:#8b949e;font-size:0.8em;margin-top:10px}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+</head><body>
+<div class="card">
+<h1>📱 二维码生成器</h1>
+<input type="text" id="text" value="https://github.com" placeholder="输入文本或网址" oninput="generate()">
+<div class="options"><div><label>尺寸<select id="size" onchange="generate()"><option value="128">128</option><option value="200" selected>200</option><option value="300">300</option><option value="400">400</option></select></label></div>
+<div><label>纠错级<select id="level" onchange="generate()"><option value="L">L(低)</option><option value="M" selected>M(中)</option><option value="Q">Q(高)</option><option value="H">H(最高)</option></select></label></div></div>
+<div class="qr-box" id="qrcode"></div>
+<button onclick="download()">💾 下载 PNG</button>
+<div class="hint" id="hint">输入内容后自动生成二维码</div></div>
+<script>
+let qr=null;
+function generate(){const el=document.getElementById("qrcode");const text=document.getElementById("text").value;const size=parseInt(document.getElementById("size").value);const level=document.getElementById("level").value;el.innerHTML="";if(!text){document.getElementById("hint").textContent="请输入内容";return}
+qr=new QRCode(el,{text,width:size,height:size,correctLevel:{L:QRCode.CorrectLevel.L,M:QRCode.CorrectLevel.M,Q:QRCode.CorrectLevel.Q,H:QRCode.CorrectLevel.H}[level]});document.getElementById("hint").textContent="已生成 "+(text.length)+" 字符"}
+function download(){const img=document.querySelector("#qrcode img");if(!img){alert("请先生成二维码");return}
+const a=document.createElement("a");a.href=img.src;a.download="qrcode.png";a.click()}
+generate()
+</script></body></html>
